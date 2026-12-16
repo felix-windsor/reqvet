@@ -1,6 +1,7 @@
 # reqvet
 
 [![CI](https://github.com/hopi-2/reqvet/actions/workflows/ci.yml/badge.svg)](https://github.com/hopi-2/reqvet/actions)
+[![PyPI version](https://img.shields.io/pypi/v/hopi-reqvet.svg)](https://pypi.org/project/hopi-reqvet/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 
@@ -15,6 +16,10 @@ A fast, zero-dependency requirements.txt auditor and linter designed to enforce 
 - Zero third-party dependencies (Python 3.10+ standard library only)
 
 ## Installation
+
+    pip install hopi-reqvet
+
+Or install directly from GitHub:
 
     pip install git+https://github.com/hopi-2/reqvet.git
 

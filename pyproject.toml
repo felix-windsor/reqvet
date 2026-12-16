@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reqvet"
+name = "hopi-reqvet"
 version = "0.1.0"
 description = "Lightweight requirements.txt linter and security validator for CI/CD pipelines."
 readme = "README.md"
