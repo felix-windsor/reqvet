@@ -17,6 +17,14 @@ class ReqVetTests(unittest.TestCase):
             self.assertEqual(errors, [])
             self.assertEqual(warnings, [])
 
+    def test_inline_comments_stripped_correctly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            req = Path(tmp) / "requirements.txt"
+            req.write_text("requests==2.31.0 # core http library\n", encoding="utf-8")
+            errors, warnings = audit_requirements(req, require_pinned=True)
+            self.assertEqual(errors, [])
+            self.assertEqual(warnings, [])
+
     def test_unpinned_fails_when_required(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             req = Path(tmp) / "requirements.txt"
