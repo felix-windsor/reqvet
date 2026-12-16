@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reqvet"
+version = "0.1.0"
+description = "Lightweight requirements.txt linter and security validator for CI/CD pipelines."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Hoppi Loipez" }]
+keywords = ["requirements", "linter", "pip", "dependencies", "ci"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+reqvet = "reqvet.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hopi-2/reqvet"
+Repository = "https://github.com/hopi-2/reqvet"
+Issues = "https://github.com/hopi-2/reqvet/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
