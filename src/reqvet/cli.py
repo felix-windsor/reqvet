@@ -22,6 +22,10 @@ def parse_requirements(path: Path) -> tuple[dict[str, list[str]], list[str], lis
         if not line or line.startswith("#"):
             continue
 
+        # Strip trailing inline comments
+        if " #" in line:
+            line = line.split(" #", 1)[0].strip()
+
         if "http://" in line:
             insecure.append(f"Line {line_no}: Insecure HTTP source found: '{line}'")
 
@@ -125,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Error: {msg}", file=sys.stderr)
         return 2
 
-    errors, warnings = audit_requirements(
+    errors, warnings = validate_env_audit = audit_requirements(
         args.file,
         require_pinned=args.require_pinned,
         disallow_loose_gte=args.disallow_loose_gte,
